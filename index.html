@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoInsight AI – Die Wahrheit über dein Auto. Sofort.</title>
+  <meta name="description" content="AutoInsight AI ist dein smarter KI-Gebrauchtwagen-Check. Erhalte Risiko-Score, bekannte Schwachstellen, Kostenprognose und Preisempfehlungen für jedes Fahrzeug." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c1b36;
+      --orange: #ff6b00;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #15254a 0, #050915 55%, #02030a 100%);
+      color: #ffffff;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(229,232,236,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(5,9,21,0.96), rgba(5,9,21,0.8));
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-left { display: flex; align-items: center; gap: 0.7rem; }
+    .logo-mark {
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 2px solid var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 700; color: var(--orange);
+    }
+    .brand-text { font-family: "Montserrat", sans-serif; display: flex; flex-direction: column; gap: 0.1rem; }
+    .brand-text .name { font-size: 1.1rem; font-weight: 700; }
+    .brand-text .tagline {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.11em; color: #a9b2c6;
+    }
+    .btn {
+      border-radius: 999px; padding: 0.7rem 1.3rem;
+      font-size: 0.9rem; font-weight: 600; border: none;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      cursor: pointer; white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange), #ff9340);
+      color: #050915;
+      box-shadow: 0 10px 26px rgba(255,107,0,0.5);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 40px rgba(255,107,0,0.7); }
+    .btn-ghost {
+      border: 1px solid rgba(229,232,236,0.25);
+      background: rgba(10,16,32,0.7);
+      color: #cdd4ea;
+    }
+    .btn-ghost:hover { background: rgba(24,32,63,0.9); transform: translateY(-1px); }
+
+    .hero { padding: 3rem 0 3.5rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.16em;
+      color: #a9b2c6; margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .eyebrow span.dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px rgba(255,107,0,0.25);
+    }
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(2.3rem, 3vw + 1.2rem, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    h1 span.highlight {
+      background: linear-gradient(120deg, #ffcf7d, #ff6b00, #ff9340);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle { color: #c3cbdd; max-width: 34rem; font-size: 0.98rem; margin-bottom: 1.7rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.2rem; }
+    .hero-badge {
+      font-size: 0.8rem; color: #9fa9c3; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .hero-badge span.pill {
+      border-radius: 999px; padding: 0.2rem 0.7rem;
+      border: 1px solid rgba(229,232,236,0.3);
+      background: rgba(7,13,30,0.75);
+      color: #dadff1; font-size: 0.75rem;
+    }
+    .card {
+      border-radius: 18px;
+      background: radial-gradient(circle at top, #22335e 0, #050917 55%, #01020a 100%);
+      border: 1px solid rgba(229,232,236,0.12);
+      padding: 1.4rem 1.5rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.55);
+      font-size: 0.86rem;
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .card-title {
+      font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.16em; color: #a8b0c8;
+    }
+    .badge-live {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(31,208,127,0.09);
+      color: #58e3a3;
+      border: 1px solid rgba(88,227,163,0.4);
+      display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .badge-live span.dot {
+      width: 5px; height: 5px; border-radius: 999px;
+      background: #58e3a3; box-shadow: 0 0 0 4px rgba(88,227,163,0.4);
+    }
+    .risk-score { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .risk-label { font-size: 0.8rem; color: #9fa9c3; }
+    .risk-value {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2.2rem; font-weight: 700; display: flex; gap: 0.35rem; align-items: baseline;
+    }
+    .risk-value span.tag {
+      font-size: 0.8rem;
+      border-radius: 999px; padding: 0.12rem 0.6rem;
+      background: rgba(255,107,0,0.18);
+      border: 1px solid rgba(255,107,0,0.55);
+      color: #ffd6b3;
+    }
+    .risk-bar-wrapper { width: 100%; }
+    .risk-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg,#3adb76,#ffcf40,#ff6b00,#ff2b2b);
+      overflow: hidden;
+    }
+    .risk-bar-indicator {
+      position: absolute; top: 50%; width: 2px; height: 18px;
+      transform: translateY(-50%);
+      background: #ffffff; box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+    .risk-scale {
+      display: flex; justify-content: space-between;
+      font-size: 0.7rem; color: #9fa9c3; margin-top: 0.2rem;
+    }
+    .issues-list {
+      margin-top: 0.8rem; border-top: 1px dashed rgba(146,157,188,0.55);
+      padding-top: 0.8rem; display: grid; gap: 0.6rem; font-size: 0.78rem;
+    }
+    .issue-item { display: flex; justify-content: space-between; gap: 0.7rem; align-items: baseline; }
+    .issue-label { color: #cfd5e9; }
+    .issue-meta { text-align: right; color: #9fa9c3; }
+    .issue-meta span.chance { color: #ffd6b3; }
+    .mini-strip { display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 0.9rem; font-size: 0.75rem; color: #a9b2c6; }
+    .pill-soft {
+      border-radius: 999px; padding: 0.15rem 0.6rem;
+      border: 1px solid rgba(229,232,236,0.35);
+      background: rgba(5,9,21,0.8);
+    }
+
+    section { padding: 3rem 0; }
+    .section-heading { text-align: center; margin-bottom: 2.3rem; }
+    .section-heading h2 {
+      font-family: "Montserrat", sans-serif; font-size: 1.7rem; margin-bottom: 0.4rem;
+    }
+    .section-heading p {
+      font-size: 0.95rem; color: #a9b2c6; max-width: 32rem; margin: 0 auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 1.6rem;
+    }
+    .feature-card {
+      border-radius: 16px;
+      background: radial-gradient(circle at top left,#253762 0,#050915 60%,#02030a 100%);
+      border: 1px solid rgba(229,232,236,0.09);
+      padding: 1.2rem 1.1rem;
+      font-size: 0.86rem;
+    }
+    .feature-icon {
+      width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(255,107,0,0.1);
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom: 0.6rem;
+    }
+    .feature-title {
+      font-family:"Montserrat",sans-serif; font-size:1rem; margin-bottom:0.25rem;
+    }
+    .feature-text { color:#bbc3da; }
+
+    footer {
+      border-top: 1px solid rgba(229,232,236,0.08);
+      padding: 1.4rem 0 1.5rem;
+      font-size: 0.78rem;
+      color: #8089a3;
+      margin-top: auto;
+    }
+    .footer-row {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:1rem; flex-wrap:wrap;
+    }
+    .footer-links { display:flex; gap:1rem; flex-wrap:wrap; }
+    .footer-links a { color:#9fa9c3; font-size:0.78rem; }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: minmax(0,1fr); }
+      .hero-right { order:-1; }
+      .features-grid { grid-template-columns: minmax(0,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="container nav">
+        <div class="nav-left">
+          <div class="logo-mark">AI</div>
+          <div class="brand-text">
+            <span class="name">AutoInsight AI</span>
+            <span class="tagline">Smart Used Car Risk Scoring</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:0.8rem;align-items:center;">
+          <button class="btn btn-ghost">Demo ansehen</button>
+          <button class="btn btn-primary">Jetzt Fahrzeug prüfen</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="dot"></span>
+              KI-Gebrauchtwagen-Check für Käufer, Händler & Werkstätten
+            </div>
+            <h1>
+              Die Wahrheit über dein Auto.
+              <span class="highlight">Sofort.</span>
+            </h1>
+            <p class="hero-subtitle">
+              AutoInsight AI analysiert Fahrzeugdaten, bekannte Schwachstellen und Marktpreise.
+              Du erhältst einen klaren Risiko-Score, typische Krankheiten und eine realistische Kostenprognose – bevor du kaufst oder einkaufst.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary">Fahrzeug jetzt checken</button>
+              <button class="btn btn-ghost">Interaktive Demo starten</button>
+            </div>
+            <div class="hero-badge">
+              <span class="pill">KI statt Bauchgefühl</span>
+              <span>• entwickelt für den echten Gebrauchtwagen-Alltag</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Risiko-Report</div>
+                  <div style="font-size:0.8rem;color:#c3cbdd;">BMW 320d Touring (F31) • 2015 • 184 PS</div>
+                </div>
+                <div class="badge-live">
+                  <span class="dot"></span>
+                  Live-Analyse
+                </div>
+              </div>
+              <div class="risk-score">
+                <div>
+                  <div class="risk-label">Fahrzeug-Risiko-Score</div>
+                  <div class="risk-value">
+                    72
+                    <span class="tag">erhöhtes Risiko</span>
+                  </div>
+                </div>
+                <div class="risk-bar-wrapper">
+                  <div class="risk-bar">
+                    <div class="risk-bar-indicator" style="left:72%;"></div>
+                  </div>
+                  <div class="risk-scale">
+                    <span>niedrig</span>
+                    <span>mittel</span>
+                    <span>hoch</span>
+                  </div>
+                </div>
+              </div>
+              <div class="issues-list">
+                <div class="issue-item">
+                  <div class="issue-label">Steuerketten-Verschleiß (N47)</div>
+                  <div class="issue-meta">
+                    <span class="chance">67 % Wahrscheinlichkeit</span>
+                    <span>Ø 1.300 – 2.200 €</span>
+                  </div>
+                </div>
+                <div class="issue-item">
+                  <div class="issue-label">DPF-Belastung / Kurzstrecke</div>
+                  <div class="issue-meta">
+                    <span class="chance">49 % Wahrscheinlichkeit</span>
+                    <span>Ø 600 – 1.200 €</span>
+                  </div>
+                </div>
+                <div class="issue-item">
+                  <div class="issue-label">Glühkerzen / Steuergerät</div>
+                  <div class="issue-meta">
+                    <span class="chance">38 % Wahrscheinlichkeit</span>
+                    <span>Ø 350 – 800 €</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-strip">
+                <span>Prognose 12 Monate:<br><strong>500 – 2.400 €</strong> potenzielle Reparaturkosten</span>
+                <span class="pill-soft">Detail-Report als PDF öffnen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-heading">
+            <h2>Alles, was ein moderner Gebrauchtwagen-Check braucht.</h2>
+            <p>Risiko-Score, bekannte Krankheiten, Kostenprognose und Preisindikator – in einem klaren, verständlichen Report.</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <div class="feature-title">Risiko-Score in Sekunden</div>
+              <div class="feature-text">
+                Die KI bewertet Motor, Laufleistung, Baureihe und bekannte Schwachstellen und überführt alles in einen Score von 0–100.
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🩺</div>
+              <div class="feature-title">Bekannte Krankheiten je Modell</div>
+              <div class="feature-text">
+                Für jedes Modell erhältst du eine strukturierte Liste der typischen Probleme – mit Eintrittswahrscheinlichkeit und Kostenrange.
+              </div>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">💶</div>
+              <div class="feature-title">Preis- & Marge im Blick</div>
+              <div class="feature-text">
+                Ein- und Verkaufsempfehlungen helfen dir, saubere Deals von späteren Problemfahrzeugen zu trennen.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <span>© <span id="year"></span> AutoInsight AI. Alle Rechte vorbehalten.</span>
+        <div class="footer-links">
+          <a href="#">Impressum</a>
+          <a href="#">Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
